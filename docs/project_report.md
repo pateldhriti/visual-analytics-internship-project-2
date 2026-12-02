@@ -166,7 +166,7 @@ Table: Tools and Why They Were Chosen
 
 The team worked in weekly sprints from October 7 to late November 2026. Each sprint started from the sprint board and ended with a status note to the supervisor (October 16, October 23, November 5 and November 18), written in rotation by each team member. The project followed four rules:
 
-- **One branch per body of work**, a pull request, automated checks, then a merge into the main branch. By the end of November, 154 pull requests had been merged.
+- **One branch per body of work**, a pull request, automated checks, then a merge into the main branch. By the end of November, 144 pull requests had been merged.
 - **Dashboards as code**: no dashboard is edited by hand; each is created by a Python script, so it can be rebuilt on any Superset.
 - **Every measure defined once**, as a SQL view, and read by both the dashboards and the website.
 - **Every decision recorded** in the decision log with its date and reason (60 entries, D1–D60).
@@ -290,7 +290,7 @@ Table: System Components
 
 The pipeline runs in seven stages:
 
-1. **Acquire.** `etl/fetch_raw_data.py` downloads the 22 files that a script can download (Statistics Canada tables and CMHC rental workbooks) into `data/raw/`, unchanged. Five files must be saved by hand: the Census Profile (its site refuses scripted downloads), CMHC's quarterly workbook (renamed each quarter) and three exports from CMHC's Housing Market Information Portal.
+1. **Acquire.** `etl/fetch_raw_data.py` downloads the 22 files that a script can download (Statistics Canada tables and CMHC rental workbooks) into `data/raw/`, unchanged. Five files must be saved by hand: the Census Profile (its site refuses scripted downloads), CMHC's quarterly workbook (renamed each quarter) and three exports from CMHC's Housing Market Information Portal. If a source moves a file, the script reports that download as failed, carries on with the others and names the page to save it from by hand; in the reproducibility test of December 1, CMHC's 2019 and 2020 Canada workbooks had to be saved this way.
 2. **Guard.** `etl/schema_guard.py` compares every file's columns, sheets and header rows with the snapshot in `etl/configs/source_schemas.json`. Numbers inside headers are ignored, so a new edition with new years passes, while a renamed, added, removed or reordered column stops the run.
 3. **Extract and reshape.** One script per source (`extract_*.py`) writes a tidy, long-format CSV to `data/staging/`: one row per measure, place, category and period. Agency symbols are handled explicitly; for example, CMHC's `**` (suppressed) becomes empty, and `-` (nil) becomes 0.
 4. **Load.** `etl/load_warehouse_facts.py` loads the staging files into the `warehouse` schema.
@@ -490,6 +490,7 @@ All 224 tests pass. Other checks of the running system:
 - **Dashboards:** an automated browser check opened every tab of the six dashboards on both Superset versions and tried every filter on every tab. All 38 tabs load without errors and fit one screen at 1440 × 1000 pixels.
 - **Accessibility:** an automated scan against WCAG 2.1 level AA (World Wide Web Consortium, 2018), using axe-core, of all 8 pages of the live website found **0 violations**; the website has no sideways scrolling on a phone.
 - **Backup restore (November 20):** the nightly backup restored into an empty database in 2 seconds; all 18 tables matched the live database row for row and all 59 views ran.
+- **Reproducibility (December 1):** a fresh clone of the repository, built with Docker by following the setup guide, rebuilt all six dashboards with the same 38 tabs, filters and 109 charts. The warehouse matched the team's install value for value, except for October 2026 construction data published by Statistics Canada after the team's last refresh (`docs/reproducibility_test.md`).
 - **Load (November 20):** the results are in the next table.
 
 Table: Load Test of the Live Website
