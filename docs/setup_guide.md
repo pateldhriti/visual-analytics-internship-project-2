@@ -60,6 +60,8 @@ Superset is then at <http://localhost:8088> (log in with your `SUPERSET_ADMIN_*`
 
 This downloads 22 files into `data/raw/` (about 1.5 GB, mostly the StatCan Census tables) and lists **5 files that must be saved by hand**, with where to get each. [etl/README.md](../etl/README.md), section "Files downloaded by hand", explains each one step by step (the Census Profile, CMHC's quarterly workbook, and three exports from CMHC's Housing Market Information Portal). Run `fetch_raw_data.py --check` to see which files are still missing.
 
+If a source moves a file, its download shows `FAILED` and the script carries on with the rest; the list at the end gives the page to save it from by hand. In the reproducibility test of 1 December 2026, CMHC's direct links to the 2019 and 2020 Canada rental market workbooks (`rmr-canada-2019-en.xlsx`, `rmr-canada-2020-en.xlsx`) no longer worked, so those two had to be saved by hand as well ([reproducibility_test.md](reproducibility_test.md)).
+
 ## 6. Build the warehouse
 
 One command checks every file, extracts it and loads the database:
@@ -130,4 +132,7 @@ Production runs on the University of Windsor's servers (on campus or the GlobalP
 | Schema guard fails | A source file changed its columns or sheets. Compare the file with the message; if the change is real and expected, update the extract, then `etl\schema_guard.py --update`. |
 | A dashboard chart shows "Columns missing in dataset" | The view's columns changed: refresh the dataset in Superset (Datasets, the dataset, "Sync columns from source") or rerun `etl\register_superset_datasets.py`, then rebuild the dashboard. |
 | `fetch_raw_data.py` fails on the Census Profile | That site refuses scripted downloads: save it by hand (step 5). |
+| `fetch_raw_data.py` shows `FAILED` for a file | The source moved it. Save it by hand from the page the script lists at the end, into the folder it names, then run `fetch_raw_data.py --check`. |
+| `docker compose up` stops with "ports are not available" | Another program uses port 5432 or 8088. Set `POSTGRES_PORT` (or `SUPERSET_PORT`) in `.env` to a free port, for example 55432, and start again. |
+| `build_all_dashboards.py` stops with "Could not log in" although the login is right | Superset was still busy after its first start. Run the same command again: the builders update what is there, so a rerun is safe. |
 | Website shows old numbers | Rerun `etl\export_site_highlights.py` and reload the page. |

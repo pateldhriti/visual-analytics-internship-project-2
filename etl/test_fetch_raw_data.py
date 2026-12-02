@@ -50,3 +50,26 @@ def test_census_profile_csv_is_unzipped_when_only_the_zip_is_there(tmp_path):
         zf.writestr("98-401-X2021002_English_CSV_data.csv", "a,b\n")
     assert f.unzip_census_profile(tmp_path)
     assert (tmp_path / "statcan/98-401-X2021002_English_CSV_data.csv").read_text() == "a,b\n"
+
+
+def test_a_failed_download_does_not_stop_the_others(tmp_path, capsys):
+    calls = []
+    good = _fake_download(calls)
+    broken = f.SOURCES[0].url
+
+    def fetch(url, target, unzip=()):
+        if url == broken:
+            calls.append(url)
+            raise f.requests.HTTPError("404 Client Error")
+        good(url, target, unzip)
+
+    missing = f.run(raw=tmp_path, fetch=fetch)
+    assert len(calls) == len([s for s in f.SOURCES if s.url])  # every other file was still tried
+    assert f.SOURCES[0] in missing
+    assert "FAILED" in capsys.readouterr().out
+
+
+def test_every_cmhc_rental_workbook_names_a_page_to_save_it_by_hand():
+    for src in f.SOURCES:
+        if src.url and "rental-market-report-data-tables" in src.url:
+            assert src.page == f.CMHC_RMS_PAGE
