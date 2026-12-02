@@ -115,7 +115,7 @@ If the network or the university login fails, play the backup recording (3 min 3
 
 ### 17. What the data cannot tell us yet
 - **Limitations:**
-  - Incomes are from 2020 while rents run to 2025, so today's gap is probably wider.
+  - Incomes are from 2020 while rents run to 2025, so the combined figures are an upper bound: incomes have risen since.
   - The rents cover purpose-built rentals only.
   - Some CMHC files must be downloaded by hand.
   - The dashboards need a login, so the site links to them.
