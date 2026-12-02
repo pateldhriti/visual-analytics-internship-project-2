@@ -1,0 +1,99 @@
+# Final Acceptance Review and Code-Freeze Sign-off
+
+**Sprint:** Finalization, Submission & PP (Jira board, November 26 to December 3, 2026)
+**Reviewed by:** Dhritiben Patel (Project Manager), December 1, 2026
+**For:** Dr. Andreas Maniatis (Supervisor) and the team
+
+This review checks every item in the final sprint against what can be seen in the repository, the deck and the team's shared folder, not only against its status on the board. An item is **Accepted** when its evidence is there, **Open** when work is still to do, and **Not verifiable** when it cannot be shown in a file (for example a rehearsal). The code freeze is checked against the merge history of `main`.
+
+## 1. Summary
+
+| | Items |
+|---|---|
+| Accepted | 12 |
+| Accepted with a note | 3 |
+| Open | 7 |
+| Not verifiable from files (accepted on the owner's word) | 2 |
+| **Team items in the sprint** | **24** |
+
+**Open items that block a clean handover:**
+
+1. **Release tag `v1.0` and release notes (SCRUM1-179 and SCRUM1-183).** Both are marked Done on the board, but the repository has no `v1.0` tag and no GitHub release. Create them after the last pull request of this sprint.
+2. **Report submission (SCRUM1-174).** The report is final in `docs/Group1_Project_Report_S26.pdf`. It still has to be submitted by **December 2**.
+3. **Hosting and access handover (Section 4).** The supervisor has write access to the repository but is not an admin. The whva server account and the apss dashboard ownership are still with the team.
+4. **Charmiben's four remaining items (SCRUM1-193 to 196):** the final website content check, final edits to the implementation sections, the demo rehearsal, and the presentation machine check.
+
+## 2. Sprint items
+
+| Key | Item | Owner | Board | Evidence | Review |
+|---|---|---|---|---|---|
+| SCRUM1-173 | Reproducibility test (fresh clone, Docker build, compare dashboards) | Dhritiben | Done | [reproducibility_test.md](reproducibility_test.md) (PR #157): a fresh clone rebuilt all six dashboards, matching the reference value for value apart from October 2026, which Statistics Canada published after the last refresh. One download bug found and fixed | Accepted with a note: compared with the team's reference install, because the university servers were off the VPN that day. Rerun against apss with `deploy/compare_installs.py` |
+| SCRUM1-174 | Final report editing and submission | Dhritiben | Done | `docs/Group1_Project_Report_S26.pdf` (67 pages, PR #155): cross-references, 30 figures and 26 tables checked | **Open**: submit by December 2 |
+| SCRUM1-175 | Slides: introduction and project management | Dhritiben | Done | Goals and sprint-process slides with speaker notes, in the deck and in [presentation_outline.md](presentation_outline.md) (PR #156) | Accepted |
+| SCRUM1-176 | Final acceptance review and code-freeze sign-off | Dhritiben | Done | This document | Accepted on merge |
+| SCRUM1-177 | Final demo preparation script | Dhritiben | Done | [demo_script.md](demo_script.md) (PR #148) | Accepted |
+| SCRUM1-178 | Supervisor review documents | Dhritiben | Done | Report, slides, [architecture.md](architecture.md), [load_test_results.md](load_test_results.md), [demo_script.md](demo_script.md), this checklist | Accepted with a note: confirm the deck has been shared with the supervisor (it is private until shared) |
+| SCRUM1-179 | Code release: `v1.0` tag and release notes | Romit | Done | No tag and no GitHub release in the repository | **Open** |
+| SCRUM1-180 | Final report: formatting and references | Romit | Done | Times New Roman 12, single-spaced, justified, APA references with in-text citations | Accepted |
+| SCRUM1-181 | Final edits: pipeline sections | Romit | Done | Report sections 4 and 6 | Accepted |
+| SCRUM1-182 | Slides: data pipeline and validation | Romit | Done | Deck slide 6 and outline | Accepted |
+| SCRUM1-183 | Final submission package verification | Romit | Done | Depends on the release tag and notes | **Open** until SCRUM1-179 is done |
+| SCRUM1-184 | Final presentation rehearsal support | Romit | Done | A rehearsal leaves no file | Not verifiable |
+| SCRUM1-185 | Dashboard freeze and fallback exports | Pavan | Done | Freeze held: no dashboard builder changed after PR #150 (November 20). Screenshots of all 38 tabs from the reproducibility test are in the team's folder, `dashboard_screenshots_2026-12-01`. No PDF exports were found in the repository or the shared folder | Accepted with a note: add the PDF exports to the shared folder, or use the screenshots as the fallback |
+| SCRUM1-186 | Slides: dashboards and findings | Pavan | Done | Deck slides 7–12 | Accepted |
+| SCRUM1-187 | Final edits: analysis sections | Pavan | Done | Report section 7 | Accepted |
+| SCRUM1-188 | Q&A question bank | Pavan | Done | "Likely questions" in [presentation_outline.md](presentation_outline.md) | Accepted |
+| SCRUM1-189 | Final dashboard validation | Pavan | Done | All 38 tabs load without errors in the reproducibility test | Accepted |
+| SCRUM1-190 | Presentation and Q&A rehearsal | Pavan | Done | A rehearsal leaves no file | Not verifiable |
+| SCRUM1-191 | Final website, demo and fallback video | Charmiben | Done | `demo_backup.webm` (3 min 35 s, November 20) with `chapters.txt`, in the team's `demo_recording` folder | Accepted |
+| SCRUM1-192 | Final slide design | Charmiben | Done | The deck's shared design | Accepted |
+| SCRUM1-193 | Website final content check | Charmiben | To Do | | **Open** |
+| SCRUM1-194 | Final edits: implementation sections | Charmiben | To Do | | **Open** |
+| SCRUM1-195 | Final demo rehearsal | Charmiben | To Do | | **Open** |
+| SCRUM1-196 | Presentation machine and files check | Charmiben | To Do | | **Open** |
+| SCRUM1-197 | Week 8 sprint meeting | Supervisor | To Do | | Supervisor's item |
+| SCRUM1-198 | User guide review and feedback | Supervisor | To Do | | Supervisor's item |
+| SCRUM1-199 | Deployment documentation review | Supervisor | To Do | | Supervisor's item |
+| SCRUM1-200 | Final report documentation review | Supervisor | To Do | | Supervisor's item |
+
+The counts in Section 1 cover the 24 team items (SCRUM1-173 to 196), with SCRUM1-176 counted as accepted. The supervisor's four review items are listed for completeness.
+
+## 3. Code freeze (November 27, 2026)
+
+The rule: after November 27, `main` takes only documentation and fixes that do not change the dashboards, the data or the website.
+
+| Merged | Pull request | Files | Within the freeze rule |
+|---|---|---|---|
+| November 26 | #153, #154 Supervisor card on the website | 6 files in `web/` | Before the freeze |
+| November 30 | #155 Final project report | 20 files in `docs/` | Yes: documentation only |
+| December 1 | #156 Goals and sprint-process slides | 1 file in `docs/` | Yes: documentation only |
+| December 1 | #157 Reproducibility test | `etl/fetch_raw_data.py` and its test, two read-only tools in `deploy/`, `docs/` | **Exception, recorded here.** The test found that CMHC removed two download links, and the download script stopped at the first one. The fix keeps it going and names the page to save the file from by hand. It changes no data, view, dashboard or website file |
+| December 1 | This review | `docs/` | Yes: documentation only |
+
+**Sign-off:** apart from the recorded exception, no code reached `main` after the freeze. The dashboards and the website are the versions merged by November 26.
+
+**Data after the freeze:** the reproducibility test showed that Statistics Canada has published October 2026 construction figures. The live dashboards show construction to September 2026. Loading the new month is a normal refresh. It was held back for the freeze; the team can run it after the presentation.
+
+**Still to check after the freeze:** the website build with the supervisor card (#153, #154) has to be on whva. The last copy to the server failed with "Permission denied" and was being redone. Open https://whva.cs.uwindsor.ca on the VPN and check that the Home page shows the supervisor card.
+
+## 4. Handover to the supervisor
+
+| What | Now | To do |
+|---|---|---|
+| GitHub repository | Supervisor (`AManiati`) has **write** access; Dhritiben is the only admin | Make the supervisor an admin, so the repository can be kept after the team leaves |
+| Website server (whva.cs.uwindsor.ca) | Runs under a team member's university account | Ask the department's system administrator to add the supervisor, or to move the site to an account the supervisor controls |
+| Dashboards on apss | The six "Windsor Housing" dashboards are owned by the team | Add the supervisor as an owner of each (Superset: dashboard, Edit properties, Owners) |
+| Database `whva` on psql.cs.uwindsor.ca | Team login | Ask the administrator to grant the supervisor access, or to transfer it |
+| Secrets (`.env`, `.env.apss`) | On team laptops only, never in git | Hand over in person or through the administrator; never by email or chat |
+| Documentation for the next team | [setup_guide.md](setup_guide.md), [deploy_university.md](deploy_university.md), report section 9 | Done |
+
+## 5. Definition of Done for the sprint
+
+| Condition | Status |
+|---|---|
+| Tested and validated | Met: CI on every pull request; the reproducibility test on a fresh clone; restore and load tests (November 20) |
+| Final documentation and presentation ready | Met for the report and the deck. The report still needs submitting |
+| Demonstration rehearsed with fallback options | Fallback video ready; the final rehearsal (SCRUM1-195) is still open |
+| Code and deliverables ready for submission and handover | Open: release tag, release notes and access handover |
+
+The sprint can close once the seven open items in Section 2, and the handover in Section 4, are done.
