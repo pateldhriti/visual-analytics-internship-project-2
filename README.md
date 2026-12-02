@@ -68,6 +68,7 @@ cd web; npm install; npm run dev                            # http://localhost:5
 | [docs/decision_log.md](docs/decision_log.md) | design and data decisions, with reasons |
 | [docs/deploy_university.md](docs/deploy_university.md) | publishing to the university's servers |
 | [docs/production_hardening.md](docs/production_hardening.md) | HTTPS, secrets, backups, firewall, uptime, restore test |
+| [docs/release_notes_v1.0.md](docs/release_notes_v1.0.md) | what is in the final release, v1.0 |
 | [docs/design_document.md](docs/design_document.md) | the design document, 8 pages (also `.docx` and `.pdf`) |
 | [docs/design_document_full.md](docs/design_document_full.md) | the full technical design, with the ERDs (also `.docx` and `.pdf`) |
 | `docs/story*_narrative_final.md` | the text of each story |
