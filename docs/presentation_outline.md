@@ -33,10 +33,10 @@ Stories 1 to 4 were first built separately, one dataset each. The supervisor poi
   - Say that slide 14 comes back to these and shows which were met.
 
 ### 5. Weekly sprints, with every change reviewed and tested
-- **Slide type:** four number cards (weekly sprints, 4 status notes, 150+ pull requests, 60 decisions) above a five-step flow: plan, build, check, merge, report.
+- **Slide type:** four number cards (weekly sprints, 4 status notes, 140+ pull requests, 60 decisions) above a five-step flow: plan, build, check, merge, report.
 - **Notes:**
   - Weekly sprints on a Jira board from October 7 to the code freeze on November 27.
-  - Every task had its own branch and pull request; nothing reached the main branch until the automated checks passed (Python tests, website lint and build). More than 150 pull requests went through this.
+  - Every task had its own branch and pull request; nothing reached the main branch until the automated checks passed (Python tests, website lint and build). More than 140 pull requests went through this.
   - Every design or data decision went into the decision log with its date, the options and the reason: 60 entries ([decision_log.md](decision_log.md)).
   - At the end of each sprint one member, in rotation, wrote a status note to the supervisor ([sprint1_status_note.md](sprint1_status_note.md) to [sprint4_status_note.md](sprint4_status_note.md)), and the feedback set the next sprint's priorities. Example: "the stories read as four projects" led to Story 5.
 
