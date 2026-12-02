@@ -136,6 +136,8 @@ Thank the audience and the supervisor, then take questions. Keep the live site o
 
 ## Likely questions
 
+The full bank of 20 questions with agreed answers and suggested speakers is in [qa_question_bank.md](qa_question_bank.md). The four most likely:
+
 - **Why are incomes from 2020?** The 2021 Census reports 2020 incomes. They are the latest renter household incomes we can match to shelter costs. The 2026 Census will update them.
 - **Why only purpose-built rentals?** That is what the CMHC Rental Market Survey covers. Condo and secondary rentals are surveyed separately and less consistently across cities.
 - **Why these comparison cities?** See [comparator_cmas_justification.md](comparator_cmas_justification.md).
