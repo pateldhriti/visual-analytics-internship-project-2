@@ -35,6 +35,12 @@ CMHC_RMS = (
     "https://assets.cmhc-schl.gc.ca/sites/cmhc/professional/housing-markets-data-and-research/"
     "housing-data-tables/rental-market/rental-market-report-data-tables/{year}/{name}-{year}-en.xlsx"
 )
+# Where to save a CMHC Rental Market Survey workbook by hand if its direct link stops working
+# (CMHC removed the 2019 and 2020 links in late November 2026).
+CMHC_RMS_PAGE = (
+    "https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/"
+    "data-tables/rental-market/rental-market-report-data-tables"
+)
 
 
 @dataclass(frozen=True)
@@ -56,13 +62,13 @@ SOURCES = [
     Source("statcan/34100133-eng.zip", STATCAN_TABLE.format(pid="34100133"), note="average rents, 2015 onward"),
     # CMHC Rental Market Survey workbooks
     *[Source(f"cmhc/rmr-windsor-{y}-en.xlsx", CMHC_RMS.format(year=y, name="rmr-windsor"),
-             note=f"Windsor rental market, October {y}") for y in range(2021, 2026)],
-    Source("cmhc/rmr-canada-2025-en.xlsx", CMHC_RMS.format(year=2025, name="rmr-canada"),
+             page=CMHC_RMS_PAGE, note=f"Windsor rental market, October {y}") for y in range(2021, 2026)],
+    Source("cmhc/rmr-canada-2025-en.xlsx", CMHC_RMS.format(year=2025, name="rmr-canada"), page=CMHC_RMS_PAGE,
            note="city comparison, October 2025"),
-    *[Source(f"cmhc/rmr-canada-{y}-en.xlsx", CMHC_RMS.format(year=y, name="rmr-canada"),
+    *[Source(f"cmhc/rmr-canada-{y}-en.xlsx", CMHC_RMS.format(year=y, name="rmr-canada"), page=CMHC_RMS_PAGE,
              note=f"every city's apartment vacancy, October {y} (Stories 2 and 4)") for y in range(2019, 2025)],
     *[Source(f"cmhc/peer_rms_2025/rmr-{c}-2025-en.xlsx", CMHC_RMS.format(year=2025, name=f"rmr-{c}"),
-             note="comparison-city rental units, October 2025")
+             page=CMHC_RMS_PAGE, note="comparison-city rental units, October 2025")
       for c in ("windsor", "london", "hamilton", "st-catharines-niagara", "kitchener-cambridge-waterloo")],
     # By hand
     Source("statcan/98-401-X2021002_English_CSV_data.csv",
@@ -124,7 +130,11 @@ def run(refresh: bool = False, check_only: bool = False, raw: Path = RAW, fetch=
         target = raw / src.path
         if src.url and not check_only and (refresh or not target.exists()):
             print(f"downloading  {src.path}  ({src.note})")
-            fetch(src.url, target, src.unzip)
+            try:
+                fetch(src.url, target, src.unzip)
+            except (requests.RequestException, ValueError, OSError) as exc:
+                # One broken link (CMHC moves old workbooks) must not stop the other downloads.
+                print(f"FAILED   {src.path}: {exc}")
         if src.path.endswith("98-401-X2021002_English_CSV_data.csv") and not check_only:
             unzip_census_profile(raw)
         status = "ok" if target.exists() else "MISSING"
@@ -132,7 +142,12 @@ def run(refresh: bool = False, check_only: bool = False, raw: Path = RAW, fetch=
         if not target.exists():
             missing.append(src)
     for src in missing:
-        how = f"download by hand from {src.page}" if src.page else f"download failed or skipped: {src.url}"
+        if src.url and src.page:
+            how = f"download failed: {src.url}\n  save it by hand from {src.page}"
+        elif src.page:
+            how = f"download by hand from {src.page}"
+        else:
+            how = f"download failed or skipped: {src.url}"
         print(f"\nMissing: data/raw/{src.path}\n  {src.note}\n  {how}")
     return missing
 
