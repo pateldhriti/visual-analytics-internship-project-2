@@ -10,18 +10,17 @@ This review checks every item in the final sprint against what can be seen in th
 
 | | Items |
 |---|---|
-| Accepted | 12 |
+| Accepted | 14 |
 | Accepted with a note | 3 |
-| Open | 7 |
+| Open | 5 |
 | Not verifiable from files (accepted on the owner's word) | 2 |
 | **Team items in the sprint** | **24** |
 
 **Open items that block a clean handover:**
 
-1. **Release tag `v1.0` and release notes (SCRUM1-179 and SCRUM1-183).** Both are marked Done on the board, but the repository has no `v1.0` tag and no GitHub release. Create them after the last pull request of this sprint.
-2. **Report submission (SCRUM1-174).** The report is final in `docs/Group1_Project_Report_S26.pdf`. It still has to be submitted by **December 2**.
-3. **Hosting and access handover (Section 4).** The supervisor has write access to the repository but is not an admin. The whva server account and the apss dashboard ownership are still with the team.
-4. **Charmiben's four remaining items (SCRUM1-193 to 196):** the final website content check, final edits to the implementation sections, the demo rehearsal, and the presentation machine check.
+1. **Report submission (SCRUM1-174).** The report is final in `docs/Group1_Project_Report_S26.pdf`. It still has to be submitted by **December 2**.
+2. **Hosting and access handover (Section 4).** The supervisor has write access to the repository but is not an admin. The whva server account and the apss dashboard ownership are still with the team.
+3. **Charmiben's four remaining items (SCRUM1-193 to 196):** the final website content check, final edits to the implementation sections, the demo rehearsal, and the presentation machine check.
 
 ## 2. Sprint items
 
@@ -33,11 +32,11 @@ This review checks every item in the final sprint against what can be seen in th
 | SCRUM1-176 | Final acceptance review and code-freeze sign-off | Dhritiben | Done | This document | Accepted on merge |
 | SCRUM1-177 | Final demo preparation script | Dhritiben | Done | [demo_script.md](demo_script.md) (PR #148) | Accepted |
 | SCRUM1-178 | Supervisor review documents | Dhritiben | Done | Report, slides, [architecture.md](architecture.md), [load_test_results.md](load_test_results.md), [demo_script.md](demo_script.md), this checklist | Accepted with a note: confirm the deck has been shared with the supervisor (it is private until shared) |
-| SCRUM1-179 | Code release: `v1.0` tag and release notes | Romit | Done | No tag and no GitHub release in the repository | **Open** |
+| SCRUM1-179 | Code release: `v1.0` tag and release notes | Romit | Done | [release_notes_v1.0.md](release_notes_v1.0.md) (PR #162); tag `v1.0` and the GitHub release, with the final report attached and the source code as `.zip` and `.tar.gz` | Accepted (completed December 1) |
 | SCRUM1-180 | Final report: formatting and references | Romit | Done | Times New Roman 12, single-spaced, justified, APA references with in-text citations | Accepted |
-| SCRUM1-181 | Final edits: pipeline sections | Romit | Done | Report sections 4 and 6 | Accepted |
+| SCRUM1-181 | Final edits: pipeline sections | Romit | Done | Report sections 4 and 6; every row count rechecked against the database, and the pull-request count corrected from 154 to 144 (PR #160) | Accepted |
 | SCRUM1-182 | Slides: data pipeline and validation | Romit | Done | Deck slide 6 and outline | Accepted |
-| SCRUM1-183 | Final submission package verification | Romit | Done | Depends on the release tag and notes | **Open** until SCRUM1-179 is done |
+| SCRUM1-183 | Final submission package verification | Romit | Done | The `v1.0` package holds only what is in git: no `.env` secrets, raw downloads, `node_modules` or build output. The report and design document PDFs open, and the datasets and scripts are documented in the setup guide and the release notes | Accepted (completed December 1) |
 | SCRUM1-184 | Final presentation rehearsal support | Romit | Done | A rehearsal leaves no file | Not verifiable |
 | SCRUM1-185 | Dashboard freeze and fallback exports | Pavan | Done | Freeze held: no dashboard builder changed after PR #150 (November 20). Screenshots of all 38 tabs from the reproducibility test are in the team's folder, `dashboard_screenshots_2026-12-01`. No PDF exports were found in the repository or the shared folder | Accepted with a note: add the PDF exports to the shared folder, or use the screenshots as the fallback |
 | SCRUM1-186 | Slides: dashboards and findings | Pavan | Done | Deck slides 7–12 | Accepted |
@@ -68,7 +67,11 @@ The rule: after November 27, `main` takes only documentation and fixes that do n
 | November 30 | #155 Final project report | 20 files in `docs/` | Yes: documentation only |
 | December 1 | #156 Goals and sprint-process slides | 1 file in `docs/` | Yes: documentation only |
 | December 1 | #157 Reproducibility test | `etl/fetch_raw_data.py` and its test, two read-only tools in `deploy/`, `docs/` | **Exception, recorded here.** The test found that CMHC removed two download links, and the download script stopped at the first one. The fix keeps it going and names the page to save the file from by hand. It changes no data, view, dashboard or website file |
-| December 1 | This review | `docs/` | Yes: documentation only |
+| December 1 | #158 This review | `docs/` | Yes: documentation only |
+| December 1 | #159 8-page design document | `docs/`, `README.md` | Yes: documentation only |
+| December 1 | #160 Report: pipeline sections rechecked | `docs/` | Yes: documentation only |
+| December 1 | #161 Presentation outline: pull-request count | `docs/` | Yes: documentation only |
+| December 1 | #162 Release notes; tag `v1.0` | `docs/`, `README.md` | Yes: documentation only |
 
 **Sign-off:** apart from the recorded exception, no code reached `main` after the freeze. The dashboards and the website are the versions merged by November 26.
 
@@ -94,6 +97,12 @@ The rule: after November 27, `main` takes only documentation and fixes that do n
 | Tested and validated | Met: CI on every pull request; the reproducibility test on a fresh clone; restore and load tests (November 20) |
 | Final documentation and presentation ready | Met for the report and the deck. The report still needs submitting |
 | Demonstration rehearsed with fallback options | Fallback video ready; the final rehearsal (SCRUM1-195) is still open |
-| Code and deliverables ready for submission and handover | Open: release tag, release notes and access handover |
+| Code and deliverables ready for submission and handover | Code released as `v1.0` with release notes. Open: the access handover |
 
-The sprint can close once the seven open items in Section 2, and the handover in Section 4, are done.
+The sprint can close once the five open items in Section 2, and the handover in Section 4, are done.
+
+## Updates
+
+- **December 1, 2026:**
+  - The `v1.0` tag, the release notes and the GitHub release were created, so SCRUM1-179 and SCRUM1-183 are now accepted.
+  - The report's pipeline sections were rechecked (PR #160).
